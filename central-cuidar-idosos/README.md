@@ -8,6 +8,8 @@ Reunido em 03/12/2026 a partir do repositório, do Google Drive e dos documentos
 
 ---
 
+**Para reproduzir com outros clientes:** [PLAYBOOK-campanhas-e-seo.md](PLAYBOOK-campanhas-e-seo.md) — linha do tempo, site com 160 páginas de bairro, Google, cadastros em plataformas, resultados medidos e checklist.
+
 ## 1. Prompts
 
 | Arquivo | O que é |
