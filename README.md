@@ -11,6 +11,7 @@ Repositório privado. Não há senhas nem chaves aqui (conferido antes do envio)
 | `site-original/` | O site antes de qualquer mudança de SEO (ponto de partida do build). |
 | `ferramentas/` | Gerador do site: `build.js` (+ `content*.js`, dados em `dados/`) lê `site-original/` e escreve `site-seo/`. |
 | `postagens/` | Artes e textos das postagens (Google Meu Negócio, Facebook, Instagram) e o `log.md`. |
+| `central-cuidar-idosos/` | **Índice único**: prompts, campanhas/legendas, relatórios de SEO e links do Drive e dos docs do Claude. Comece por aqui. |
 | `skills/` | Instruções usadas para automatizar postagens. |
 | `olx-imagens/`, `imagens/`, `banner-*.png` | Imagens de apoio. |
 | `manual-pdf/` | Manual em PDF. |
