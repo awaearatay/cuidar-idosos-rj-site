@@ -7,6 +7,7 @@ const SRC = path.resolve(__dirname, '../site-original');
 const OUT = path.resolve(__dirname, '../site-seo');
 const EXTRA_CSS = '<style>.prose p,.prose ul,.prose ol{max-width:860px}.prose ul,.prose ol{padding-left:24px}.prose li{margin-bottom:10px}.plain-steps{list-style:decimal}.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 24px}.cmp th,.cmp td{border:1px solid #c5ded6;padding:12px;text-align:left;vertical-align:top}.cmp thead th{background:#ddece6}.cmp-wrap{overflow-x:auto}.hosp-list{columns:2;column-gap:40px;padding-left:22px}.hosp-list li{margin-bottom:8px;break-inside:avoid}.local-region .note{font-size:14px;color:#4a5b60}.local-links a{color:#276c64;text-decoration:underline;text-underline-offset:3px}.guide-list{display:grid;gap:18px;max-width:900px}.guide-list article{border:1px solid #c5ded6;border-radius:14px;padding:22px;background:#fff}.guide-list h3 a{color:var(--ink)}@media(max-width:760px){.hosp-list{columns:1}}</style>';
 const TODAY = '2026-10-17';
+const MODIFIED = '2026-12-03'; // data da última alteração do site (sitemap e dateModified)
 const PHONE = '+5521972025533';
 const wa = t => 'https://wa.me/5521972025533' + (t ? '?text=' + encodeURIComponent(t) : '');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -99,7 +100,7 @@ function common(h) {
   if (!h.includes('hosp-list')) h = h.replace('</head>', EXTRA_CSS + '</head>');
   h = h.split('href="/cuidador-de-idosos-vila-valqueire.html"').join('href="/cuidador-de-idosos-vila-valqueire/"');
   h = h.replace(/<h3>Nossos serviços<\/h3>.*?<\/div>/s, FOOT_SERV);
-  h = h.replace('<h3>Links rápidos</h3>', '<h3>Links rápidos</h3><a href="/sobre-mariano-cuidador-tecnico-de-enfermagem-naturopata.html">Sobre Mariano</a><a href="/guias.html">Guias para famílias</a><a href="/mapa-do-site.html">Mapa do site</a>');
+  h = h.replace('<h3>Links rápidos</h3>', '<h3>Links rápidos</h3><a href="/sobre-mariano-cuidador-tecnico-de-enfermagem-naturopata.html">Sobre Mariano</a><a href="/guias.html">Guias para famílias</a><a href="/mapa-do-site.html">Mapa do site</a><a href="/politica-de-privacidade.html">Política de privacidade</a>');
   if (!h.includes('floating-fb')) {
     h = h.replace('</head>', FB_CSS + '</head>');
     h = h.replace('<button class="fullscreen"', () => FB_HEAD + '<button class="fullscreen"');
@@ -138,7 +139,7 @@ const WEST = new Set();
     if (fs.existsSync(path.join(OUT, 'cuidador-de-idosos-' + slug + '.html')) || fs.existsSync(path.join(OUT, 'cuidador-de-idosos-' + slug))) continue;
     if (west.has(nome)) WEST.add(slug);
     if (barra.has(nome)) BARRA_EXTRA.add(slug);
-    const h = model.split('Méier').join(nome).split('meier').join(slug).replace('ÁREA DE ATENDIMENTO · ZONA NORTE E GRANDE TIJUCA', 'ÁREA DE ATENDIMENTO · ' + label);
+    const h = model.split('Méier').join(nome).split('MÉIER').join(nome.toUpperCase()).split('meier').join(slug).replace('ÁREA DE ATENDIMENTO · ZONA NORTE E GRANDE TIJUCA', 'ÁREA DE ATENDIMENTO · ' + label);
     fs.writeFileSync(path.join(OUT, 'cuidador-de-idosos-' + slug + '.html'), h); n++;
   }
   console.log('novos bairros:', n);
@@ -244,6 +245,12 @@ for (const b of BLIST) {
   const blk = '<section class="section"><p class="eyebrow">TODOS OS BAIRROS</p><h2>Cuidador de idosos em ' + lst.length + ' bairros do Rio de Janeiro</h2><ul class="site-map-cols">' + lst.map(x => '<li><a href="' + x.href + '">' + nomeDe(x) + '</a></li>').join('') + '</ul></section><style>.site-map-cols{columns:3 200px;column-gap:24px;list-style:none;padding:0}.site-map-cols li{break-inside:avoid;margin:0 0 6px}</style>';
   let h = fs.readFileSync(f, 'utf8');
   h = h.replace('<footer>', () => blk + '<footer>');
+  if (!h.includes('application/ld+json')) {
+    const url = U + '/bairros-atendidos.html';
+    h = h.replace('</head>', () => ld({ '@context': 'https://schema.org', '@graph': [lb(),
+      { '@type': 'CollectionPage', '@id': url + '#pagina', url, name: 'Bairros atendidos', description: 'Cuidador de idosos em ' + lst.length + ' bairros do Rio de Janeiro.', inLanguage: 'pt-BR', about: { '@id': U + '/#empresa' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: U + '/' }, { '@type': 'ListItem', position: 2, name: 'Bairros atendidos', item: url }] }] }) + '</head>');
+  }
   fs.writeFileSync(f, h);
 }
 console.log('bairros atualizados:', bairros);
@@ -275,7 +282,7 @@ function page(p) {
   const isGuide = p.kind === 'guide';
   const graph = [lb(),
     { '@type': 'WebPage', '@id': url + '#pagina', url, name: p.title, description: p.desc, inLanguage: 'pt-BR', isPartOf: { '@id': U + '/#website' }, breadcrumb: { '@id': url + '#breadcrumb' } },
-    isGuide ? { '@type': 'Article', headline: strip(p.h1), description: p.desc, inLanguage: 'pt-BR', datePublished: TODAY, dateModified: TODAY, mainEntityOfPage: url, image: U + '/assets/images/' + p.img[0], author: { '@id': U + '/#empresa' }, publisher: { '@id': U + '/#empresa' } }
+    isGuide ? { '@type': 'Article', headline: strip(p.h1), description: p.desc, inLanguage: 'pt-BR', datePublished: TODAY, dateModified: MODIFIED, mainEntityOfPage: url, image: U + '/assets/images/' + p.img[0], author: { '@id': U + '/#empresa' }, publisher: { '@id': U + '/#empresa' } }
       : { '@type': 'Service', '@id': url + '#servico', name: p.name, serviceType: p.name, url, description: p.desc, provider: { '@id': U + '/#empresa' }, areaServed: { '@type': 'City', name: 'Rio de Janeiro' } },
     ...(p.about ? [{ '@type': 'Person', '@id': U + '/#mariano', name: 'Mariano', jobTitle: 'Cuidador de idosos, técnico de enfermagem e terapeuta naturopata', worksFor: { '@id': U + '/#empresa' }, url }] : []),
     faqLD(p.faq),
@@ -430,6 +437,24 @@ ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
 `);
 
+// ---------- politica-de-privacidade.html ----------
+{
+  const html = '<p>Esta política explica como a CUIDAR IDOSOS (Mariano, Rio de Janeiro/RJ) trata os dados de quem visita este site, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>' +
+    '<h3>Dados que você nos envia</h3><p>Quando você entra em contato por WhatsApp ou telefone, recebemos o seu nome, número e as informações que você escolher contar, como bairro, horários e o tipo de apoio desejado. Usamos esses dados apenas para responder e combinar o atendimento. Não vendemos nem compartilhamos esses dados para fins de propaganda.</p>' +
+    '<h3>Dados de navegação e cookies</h3><p>O site usa o Google Analytics (por meio do Google Tag Manager) e o Microsoft Clarity para medir visitas, páginas vistas e cliques nos botões de contato. Essas ferramentas usam cookies e coletam dados como páginas acessadas, tipo de aparelho, cidade aproximada e a forma de navegação na página. Os dados são usados de forma agregada, para melhorar o site.</p>' +
+    '<p>Você pode bloquear ou apagar cookies nas configurações do seu navegador. O site continua funcionando sem eles.</p>' +
+    '<h3>Links para outros sites</h3><p>Os botões de WhatsApp, Facebook e Instagram levam a serviços de outras empresas, que têm políticas de privacidade próprias.</p>' +
+    '<h3>Seus direitos</h3><p>Você pode pedir a qualquer momento para saber quais dados seus temos, corrigi-los ou apagá-los. Basta falar com Mariano pelo WhatsApp ou telefone (21) 97202-5533.</p>' +
+    '<p class="note">Última atualização: ' + MODIFIED.split('-').reverse().join('/') + '.</p>';
+  const p = { slug: 'politica-de-privacidade.html', kind: 'guide', name: 'Política de privacidade', title: 'Política de Privacidade | CUIDAR IDOSOS', desc: 'Como a CUIDAR IDOSOS trata os dados de quem visita o site e entra em contato: uso de cookies, Google Analytics, Microsoft Clarity e seus direitos pela LGPD.', eyebrow: 'PRIVACIDADE', h1: 'Política de <em>privacidade</em>', lead: 'Como tratamos os seus dados quando você visita o site ou entra em contato.', img: ['familia.webp', 'Homem idoso abraçado por duas familiares'], wa: 'Olá, Mariano! Tenho uma dúvida sobre os meus dados.', cta: 'Falar com Mariano ↗', sections: [{ h: 'Como tratamos os seus dados', html: html }], faq: [['Como peço para apagar os meus dados?', 'Fale com Mariano pelo WhatsApp ou telefone (21) 97202-5533 e peça a exclusão. Os dados de contato são apagados das nossas conversas e registros.']] };
+  page(p);
+  const f = path.join(OUT, p.slug);
+  let h = fs.readFileSync(f, 'utf8');
+  h = editLD(h, o => { o['@graph'] = o['@graph'].map(x => x['@type'] === 'Article' ? { '@type': 'WebPage', name: p.name, url: U + '/' + p.slug, description: p.desc, inLanguage: 'pt-BR', dateModified: MODIFIED } : x); });
+  h = h.replace(/<a href="\/guias.html">Guias<\/a><span aria-hidden="true">\/<\/span><span aria-current="page">Política de privacidade/, '<span aria-current="page">Política de privacidade');
+  fs.writeFileSync(f, h);
+}
+
 // ---------- mapa-do-site.html (todas as páginas) ----------
 {
   const dirs = fs.readdirSync(OUT, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(OUT, d.name, 'index.html'))).map(d => d.name + '/');
@@ -440,7 +465,7 @@ ExpiresByType application/javascript "access plus 1 week"
   const isBairro = n => /^cuidador-de-idosos-/.test(n) && n !== 'cuidador-de-idosos-domiciliar-rj.html';
   const bairros = all.filter(isBairro).sort((a, b) => ttl(a).localeCompare(ttl(b), 'pt'));
   const guiasL = all.filter(n => guideSet.has(n));
-  const servicosL = all.filter(n => !isBairro(n) && !guideSet.has(n) && n !== 'bairros-atendidos.html');
+  const servicosL = all.filter(n => !isBairro(n) && !guideSet.has(n) && n !== 'bairros-atendidos.html' && n !== 'politica-de-privacidade.html');
   const html = '<h3>Página inicial</h3><ul><li><a href="/">CUIDAR IDOSOS — Cuidador de idosos no Rio de Janeiro</a></li><li><a href="/bairros-atendidos.html">Bairros atendidos</a></li></ul>' +
     '<h3>Serviços e sobre</h3><ul>' + servicosL.map(li).join('') + '</ul>' +
     '<h3>Guias para famílias</h3><ul>' + guiasL.map(li).join('') + '</ul>' +
@@ -464,7 +489,7 @@ ExpiresByType application/javascript "access plus 1 week"
   const prio = u => u === '' ? '1.0' : /^(cuidador-de-idosos-domiciliar|tecnico-de|acompanhante-|plantao-|terapia-|sobre-)/.test(u) ? '0.9' : /^(guias|como-|quanto-|cuidador-ou|alta-)/.test(u) ? '0.7' : u === 'bairros-atendidos.html' ? '0.8' : '0.6';
   urls.sort((a, b) => prio(b) - prio(a) || a.localeCompare(b));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(u => '<url><loc>' + U + '/' + u + '</loc><lastmod>' + TODAY + '</lastmod><priority>' + prio(u) + '</priority></url>').join('\n') + '\n</urlset>\n');
+    urls.map(u => '<url><loc>' + U + '/' + u + '</loc><lastmod>' + MODIFIED + '</lastmod><priority>' + prio(u) + '</priority></url>').join('\n') + '\n</urlset>\n');
   console.log('urls no sitemap:', urls.length);
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://cuidaridososrj.com.br/sitemap.xml\n');
