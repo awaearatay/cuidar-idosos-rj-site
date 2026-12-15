@@ -15,7 +15,8 @@ function ajustar(h) {
   return h.replace(nav[0], () => novo)
     .replace(/<a class="fb-head"[^>]*>.*?<\/a>/s, '')
     .replace(/<a class="ig-head"[^>]*>.*?<\/a>/s, '')
-    .replace(/<button class="fullscreen"[^>]*>.*?<\/button>/s, '');
+    .replace(/<button class="fullscreen"[^>]*>.*?<\/button>/s, '')
+    .replace(/(<script src="\/?script\.js)(")/, '$1?v=20261215$2');
 }
 
 function aplicar(dir) {
