@@ -533,3 +533,6 @@ console.log('ok');
   const f = path.join(OUT, 'index.html');
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('href="style.css"', 'href="style.css?v=20261029"'));
 }
+
+// menu do topo enxuto: Início, Blog e Contato (sem ícones sociais e sem tela cheia)
+console.log('menu enxuto:', require('./menu-enxuto.js').aplicar(OUT));
