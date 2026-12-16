@@ -455,10 +455,27 @@ ExpiresByType application/javascript "access plus 1 week"
   fs.writeFileSync(f, h);
 }
 
+// ---------- páginas de bairro sem demanda: noindex (conteúdo modelo, não indexado pelo Google) ----------
+// Mantém indexadas só os bairros que já aparecem nas buscas e no Analytics.
+{
+  const KEEP = new Set(['ipanema', 'rocinha', 'cascadura', 'rocha-miranda', 'anil', 'pavuna']);
+  let n = 0;
+  for (const e of fs.readdirSync(OUT, { withFileTypes: true })) {
+    let p = null, slug = null;
+    if (e.isFile() && /^cuidador-de-idosos-(.*)\.html$/.test(e.name)) { p = path.join(OUT, e.name); slug = e.name.replace(/^cuidador-de-idosos-|\.html$/g, ''); }
+    if (e.isDirectory() && e.name.startsWith('cuidador-de-idosos-')) { p = path.join(OUT, e.name, 'index.html'); slug = e.name.replace('cuidador-de-idosos-', ''); }
+    if (!p || !fs.existsSync(p) || KEEP.has(slug)) continue;
+    const h = fs.readFileSync(p, 'utf8');
+    const h2 = h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+    if (h2 !== h) { fs.writeFileSync(p, h2); n++; }
+  }
+  console.log('bairros em noindex:', n);
+}
+
 // ---------- sitemap + robots ----------
 {
   const files = [];
-  (function w(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) w(p); else if (e.name.endsWith('.html')) files.push(p); } })(OUT);
+  (function w(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) w(p); else if (e.name.endsWith('.html') && !/content="noindex/.test(fs.readFileSync(p, 'utf8'))) files.push(p); } })(OUT);
   const urls = files.map(f => path.relative(OUT, f).split(path.sep).join('/')).filter(r => r !== '404.html' && !/^css\/|^js\//.test(r))
     .map(r => r === 'index.html' ? '' : r.endsWith('/index.html') ? r.slice(0, -10) : r);
   const prio = u => u === '' ? '1.0' : /^(cuidador-de-idosos-domiciliar|tecnico-de|acompanhante-|plantao-|terapia-|sobre-)/.test(u) ? '0.9' : /^(guias|como-|quanto-|cuidador-ou|alta-)/.test(u) ? '0.7' : u === 'bairros-atendidos.html' ? '0.8' : '0.6';
@@ -478,7 +495,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitem
     'cuidador-de-idosos-recreio-dos-bandeirantes.html': ['Cuidador de Idosos em Recreio dos Bandeirantes | CUIDAR IDOSOS', 'Cuidador de idosos em Recreio dos Bandeirantes, RJ. Apoio em casa e acompanhamento hospitalar. Consulte disponibilidade com Mariano pelo WhatsApp.'],
     'cuidador-de-idosos-ricardo-de-albuquerque.html': [null, 'Cuidador de idosos em Ricardo de Albuquerque, RJ. Apoio em casa e acompanhamento hospitalar. Consulte disponibilidade com Mariano pelo WhatsApp.'],
     'cuidador-ou-tecnico-de-enfermagem-diferencas.html': [null, 'Entenda a diferença entre cuidador de idosos, técnico de enfermagem e acompanhante hospitalar e como escolher o apoio certo para a sua família.'],
-    'index.html': ['Cuidador e Acompanhante de Idosos no RJ | Plantão e Hospital', 'Cuidador e acompanhante de idosos no Rio de Janeiro: em casa, no hospital e em plantões de dia ou de noite. Fale com Mariano e consulte bairros e disponibilidade.'],
+    'index.html': ['Cuidador de Idosos no RJ | Plantão e Acompanhante Hospitalar','Cuidador e acompanhante de idosos no Rio de Janeiro: em casa, no hospital e em plantões de dia ou de noite. Fale com Mariano e consulte bairros e disponibilidade.'],
     'mapa-do-site.html': ['Mapa do Site | CUIDAR IDOSOS — Cuidador de Idosos no RJ', null],
     'plantao-cuidador-de-idosos-rj.html': [null, 'Plantão de cuidador de idosos no Rio de Janeiro: períodos diurnos, noturnos e outros formatos combinados com a família, em casa ou no hospital.'],
     'quanto-custa-cuidador-de-idosos-rj.html': [null, 'O que influencia o valor de um cuidador de idosos no Rio de Janeiro: tipo de profissional, período, local e grau de dependência. Veja como pedir orçamento.'],
