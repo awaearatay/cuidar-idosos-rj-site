@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cuidaridososrj.com.br/sitemap.xml
+Sitemap: https://cuidaridososrj.com.br/sitemap-blog.xml

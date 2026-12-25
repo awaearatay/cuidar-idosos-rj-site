@@ -27,6 +27,8 @@ cd ferramentas
 node build.js
 ```
 
+**Atenção (25/12/2026):** `site-seo/` foi igualada ao site no ar, que tem mudanças feitas direto na Hostinger (blog, formulário, cursos). O `build.js` ainda não conhece essas mudanças: rodá-lo desfaz tudo isso.
+
 O `build.js` apaga o conteúdo de `site-seo/` e gera tudo de novo (178 páginas, sitemap, dados estruturados, botões do Facebook/Instagram, faixa animada da home).
 
 ## Como visualizar localmente

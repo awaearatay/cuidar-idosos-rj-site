@@ -31,6 +31,21 @@ header{background:#fff}.logo-original{display:block;width:245px;height:auto;max-
 }
 @media(max-width:380px){.cards{grid-template-columns:minmax(0,1fr)}}
 
+/* Formulário de contato */
+.contact-form-section{background:linear-gradient(135deg,#f4faf7 0%,#e6f1ee 100%);padding:clamp(48px,7vw,88px) 5%;}
+.contact-form-wrap{max-width:780px;margin:0 auto;background:#ffffff;border:1px solid #d6e7e1;border-radius:20px;padding:clamp(26px,5vw,52px);box-shadow:0 14px 35px #173e4d14;}
+.contact-form-wrap h2{text-align:center;margin-bottom:10px;}
+.contact-form-wrap>p{text-align:center;color:#56666b;margin:0 auto 28px;max-width:570px;}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;}
+.contact-form label{font-size:14px;font-weight:700;color:var(--ink);margin-top:4px;}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #bfd8d0;border-radius:10px;background:#fbfefd;color:var(--text);font:inherit;padding:12px 14px;transition:border-color .2s,box-shadow .2s;}
+.contact-form input{grid-row:span 1;}
+.contact-form textarea{grid-column:1/-1;resize:vertical;min-height:120px;}
+.contact-form label:nth-of-type(3),.contact-form label:nth-of-type(4){grid-column:1/-1;}
+.contact-form input:focus,.contact-form textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px #388c8330;}
+.contact-form .button{border:0;margin:8px auto 0;grid-column:1/-1;min-width:210px;}
+@media(max-width:760px){.contact-form-section{padding:42px 6%;}.contact-form-wrap{border-radius:16px;padding:26px 20px;}.contact-form{grid-template-columns:1fr;gap:8px;}.contact-form textarea,.contact-form label:nth-of-type(3),.contact-form label:nth-of-type(4),.contact-form .button{grid-column:auto;}.contact-form .button{width:100%;}}
+
 /* Regiões detalhadas acima da faixa de atendimento e da chamada final. */
 .regions-directory{min-height:0}.regions-directory .coverage-directory{margin-top:0;border-top:0;padding-top:30px;padding-bottom:30px}.regions-directory .coverage-heading h2{white-space:normal}
 
