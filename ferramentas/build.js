@@ -33,7 +33,7 @@ const lb = () => ({
   image: U + '/assets/images/hero.webp', logo: U + '/assets/images/logo-original.png',
   address: { '@type': 'PostalAddress', streetAddress: 'Rua Macambira, 33-B, Bento Ribeiro', addressLocality: 'Rio de Janeiro', addressRegion: 'RJ', postalCode: '21331-320', addressCountry: 'BR' },
   geo: { '@type': 'GeoCoordinates', latitude: -22.8676, longitude: -43.358 },
-  sameAs: ['https://www.facebook.com/cuidaridososrj', 'https://www.instagram.com/cuidadordeidosos.rj/'],
+  sameAs: ['https://www.facebook.com/cuidaridososrj', 'https://www.instagram.com/cuidaridososrj/'],
   areaServed: { '@type': 'City', name: 'Rio de Janeiro' },
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
   contactPoint: { '@type': 'ContactPoint', telephone: PHONE, contactType: 'atendimento', availableLanguage: 'pt-BR', url: 'https://wa.me/5521972025533' }
@@ -66,7 +66,7 @@ const NOTE = 'Lista apenas como referência de localização. A CUIDAR IDOSOS n�
 
 // ---------- ajustes comuns em qualquer página existente ----------
 const FAV = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">';
-const IG_URL = 'https://www.instagram.com/cuidadordeidosos.rj/';
+const IG_URL = 'https://www.instagram.com/cuidaridososrj/';
 const IG_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>';
 const IG_SVG_S = IG_SVG.replace('width="22" height="22"', 'width="16" height="16"');
 const igA = (cls, svg) => '<a class="' + cls + '" href="' + IG_URL + '" target="_blank" rel="noopener me" aria-label="Instagram da Cuidar Idosos RJ" title="Siga no Instagram">' + svg + '</a>';
